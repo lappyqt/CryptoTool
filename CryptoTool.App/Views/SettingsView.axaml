@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignWidth="420" 
+             d:DesignHeight="600"
+             x:Class="CryptoTool.App.Views.SettingsView">
+  <StackPanel Margin="16" Spacing="20">
+    <TextBlock Text="Настройки" FontSize="24" FontWeight="SemiBold"/>
+
+    <Grid ColumnDefinitions="*,150" RowDefinitions="Auto,Auto,Auto" RowSpacing="16" ColumnSpacing="12">
+      <TextBlock Grid.Row="0"
+        Grid.Column="0"
+        Text="Тема приложения"
+        VerticalAlignment="Center"/>
+
+      <ComboBox Grid.Row="0"
+        Grid.Column="1"
+        x:Name="ThemeComboBox"
+        HorizontalAlignment="Stretch">
+          <ComboBoxItem Content="Системная"/>
+          <ComboBoxItem Content="Светлая"/>
+          <ComboBoxItem Content="Тёмная"/>
+      </ComboBox>
+
+      <TextBlock Grid.Row="1"
+        Grid.Column="0"
+        Text="Алгоритм шифрования"
+        VerticalAlignment="Center"/>
+
+      <ComboBox Grid.Row="1"
+        Grid.Column="1"
+        x:Name="AlgorithmComboBox"
+        HorizontalAlignment="Stretch"
+        SelectedIndex="0">
+        <ComboBoxItem Content="ChaCha20"/>
+      </ComboBox>
+
+      <TextBlock Grid.Row="2"
+        Grid.Column="0"
+        Text="Формат текста"
+        VerticalAlignment="Center"/>
+
+      <ComboBox Grid.Row="2"
+        Grid.Column="1"
+        x:Name="TextFormatComboBox"
+        HorizontalAlignment="Stretch">
+        <ComboBoxItem Content="Base64"/>
+        <ComboBoxItem Content="HEX"/>
+      </ComboBox>
+    </Grid>
+  </StackPanel>
+</UserControl>

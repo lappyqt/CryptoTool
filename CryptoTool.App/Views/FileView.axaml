@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignWidth="420" 
+             d:DesignHeight="600"
+             x:Class="CryptoTool.App.Views.FileView">
+  <Grid Margin="16" RowDefinitions="*,Auto,Auto,Auto,Auto,Auto,Auto,Auto, Auto" RowSpacing="15">
+    <Border Grid.Row="0"
+      x:Name="DropZone"
+      DragDrop.AllowDrop="True"
+      Background="Transparent"
+      BorderBrush="Gray"
+      BorderThickness="1"
+      CornerRadius="8">
+      <StackPanel HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Spacing="12">
+          <TextBlock Text="Перетащите файл сюда" HorizontalAlignment="Center"/>
+          <Button Content="Выбрать файл" Click="SelectFile_Click" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+
+    <TextBlock Grid.Row="1" FontWeight="Bold" Text="Выбранный файл"/>
+    <TextBlock Grid.Row="2" x:Name="SelectedFileTextBlock" Text="Файл не выбран" TextWrapping="Wrap"/>
+
+    <TextBlock  Grid.Row="3" Text="Пароль" FontWeight="Bold" />
+
+    <StackPanel Grid.Row="4" Spacing="6">
+      <TextBox x:Name="PasswordTextBox" PlaceholderText="Введите пароль" PasswordChar="●"/>
+      <CheckBox Content="Показать пароль" IsChecked="{Binding #PasswordTextBox.RevealPassword, Mode=TwoWay}"/>
+    </StackPanel>
+
+    <Grid Grid.Row="5"
+      ColumnDefinitions="*,*"
+      ColumnSpacing="8">
+
+      <Button Grid.Column="0"
+        Content="Зашифровать"
+        Classes="accent"
+        Click="Encrypt_Click"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"/>
+
+      <Button Grid.Column="1"
+        Content="Расшифровать"
+        Click="Decrypt_Click"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"/>
+    </Grid>
+
+    <TextBlock Grid.Row="6" Text="Результат" FontWeight="Bold" />
+    <TextBlock Grid.Row="7" x:Name="ResultTextBlock" TextWrapping="Wrap"/>
+
+    <Grid Grid.Row="8" ColumnDefinitions="*,*" ColumnSpacing="8">
+      <Button Grid.Column="0"
+        x:Name="OpenFileButton"
+        Content="Открыть файл"
+        Click="OpenFile_Click"
+        IsEnabled="False"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"/>
+
+      <Button Grid.Column="1"
+        x:Name="OpenFolderButton"
+        Content="Открыть папку"
+        Click="OpenFolder_Click"
+        IsEnabled="False"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"/>
+   </Grid>
+  </Grid>
+</UserControl>

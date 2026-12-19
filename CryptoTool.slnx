@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CryptoTool.App/CryptoTool.App.csproj" />
+  <Project Path="CryptoTool.Core/CryptoTool.Core.csproj" />
+  <Project Path="CryptoTool.Tests/CryptoTool.Tests.csproj" />
+</Solution>
