@@ -10,6 +10,7 @@ using Avalonia.Platform.Storage;
 using CryptoTool.Core.Cryptography;
 using CryptoTool.Core.KeyDerivation;
 using CryptoTool.Core.Services;
+using System.Security.Cryptography;
 
 namespace CryptoTool.App.Views;
 
@@ -174,9 +175,16 @@ public partial class FileView : UserControl
             OpenFileButton.IsEnabled = !encrypt;
             OpenFolderButton.IsEnabled = true;
         }
-        catch (Exception ex)
+        catch (CryptographicException)
         {
-            await DialogService.ShowErrorAsync(this, ex.Message);
+            await DialogService.ShowErrorAsync(
+                this,
+                "Неверный пароль или зашифрованные данные повреждены."
+            );
+        }
+        catch (Exception)
+        {
+            await DialogService.ShowErrorAsync(this, "Не удалось обработать файл.");
         }
         finally
         {

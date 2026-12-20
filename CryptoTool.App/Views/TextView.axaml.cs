@@ -10,6 +10,7 @@ using System;
 using System.IO;
 using Avalonia.Input.Platform;
 using CryptoTool.App.Models;
+using System.Security.Cryptography;
 
 namespace CryptoTool.App.Views;
 
@@ -91,6 +92,13 @@ public partial class TextView : UserControl
             });
 
             OutputTextBox.Text = result;
+        }
+        catch (CryptographicException)
+        {
+            await DialogService.ShowErrorAsync(
+                this,
+                "Неверный пароль или зашифрованные данные повреждены."
+            );
         }
         catch (FormatException)
         {

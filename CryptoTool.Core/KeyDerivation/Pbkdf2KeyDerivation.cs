@@ -6,7 +6,7 @@ public sealed class Pbkdf2KeyDerivation : IKeyDerivation
 {
     private const int Iterations = 600_000;
     private const int SaltSize = 16;
-    private const int KeySize = 32;
+    private const int KeySize = 64;
 
     public void DeriveKey(ReadOnlySpan<char> password, ReadOnlySpan<byte> salt, Span<byte> key)
     {

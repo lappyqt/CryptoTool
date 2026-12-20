@@ -4,7 +4,8 @@ public static class EncryptedDataFormat
 {
     private static ReadOnlySpan<byte> Magic => "CT20"u8;
 
-    public const byte Version = 1;
+    public const byte Version = 2;
+    public const int TagSize = 32;
 
     public const int SaltSize = 16;
     public const int NonceSize = 12;
